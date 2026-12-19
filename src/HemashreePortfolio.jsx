@@ -1066,15 +1066,15 @@ export default function HemashreePortfolio() {
             </p>
             <div className="hm-cta-row">
               <a
-                className="hm-btn hm-btn-primary"
+                className="hm-btn hm-btn-outline-signal hm-btn-resume"
                 href="https://www.instagram.com/yemmaa.hemaaa/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Instagram size={15} /> View my content creation channel
+                <Instagram size={15} /> Content creation channel
               </a>
               <a
-                className="hm-btn hm-btn-ghost hm-btn-resume"
+                className="hm-btn hm-btn-primary hm-btn-resume"
                 href="https://www.linkedin.com/in/hemashree-ys/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1891,14 +1891,15 @@ html {
   transition: transform 0.12s, box-shadow 0.12s;
 }
 .hm-cta-row .hm-btn {
-  width: auto;
-  min-width: 236px;
-  height: 50px;
+  width: 240px;
+  min-height: 50px;
+  height: auto;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
 }
 .hm-btn:hover { transform: translate(4px, 4px); box-shadow: 5px 5px 0 var(--shadow); }
 .hm-btn:active { transform: translate(7px, 7px); box-shadow: 0 0 0 var(--shadow); }
@@ -1907,6 +1908,8 @@ html {
 .hm-btn-ghost { background: transparent; color: var(--fg); }
 .hm-btn-outline-lime { background: transparent; color: var(--lime); border-color: var(--lime); }
 .hm-btn-outline-lime:hover { background: var(--lime); color: var(--bg); }
+.hm-btn-outline-signal { background: transparent; color: var(--signal); border-color: var(--signal); }
+.hm-btn-outline-signal:hover { background: var(--signal); color: var(--bg); }
 .hm-btn-resume { display: inline-flex; align-items: center; gap: 8px; }
 
 /* ABOUT */
@@ -2054,46 +2057,58 @@ html {
 .hm-timeline-list li { color: var(--dim); font-size: 15.5px; line-height: 1.65; display: flex; gap: 10px; align-items: flex-start; }
 .hm-timeline-list li::before { content: "▸"; color: var(--signal); font-weight: 700; flex-shrink: 0; }
 
-/* SKILLS: category rows with prominent logo badges, wrapping naturally */
-.hm-skills-list { display: flex; flex-direction: column; gap: 32px; }
+/* SKILLS: category cards (boxed), each with prominent logo badges inside */
+.hm-skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+  gap: 26px;
+  align-items: start;
+}
 .hm-skill-row {
-  border-left: 4px solid var(--row-color, var(--line));
-  padding: 4px 0 4px 20px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--row-color, var(--line));
+  border-radius: 20px;
+  padding: 26px 28px 30px;
+  background: rgba(255, 255, 255, 0.025);
 }
 .hm-skill-row-title {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px;
-  margin: 0 0 14px;
+  font-size: 17px;
+  margin: 0 0 20px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--row-color, var(--fg));
 }
-.hm-skill-row-line { display: flex; flex-wrap: wrap; gap: 10px; }
+.hm-skill-row-line {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
 .hm-skill-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
+  gap: 16px;
+  font-size: 19px;
+  font-weight: 650;
   color: var(--fg);
   line-height: 1.3;
-  white-space: nowrap;
-  padding: 6px 16px 6px 6px;
-  border-radius: 999px;
+  white-space: normal;
+  padding: 18px 22px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
 }
 .hm-skill-chip-logo {
-  width: 30px;
-  height: 30px;
-  padding: 5px;
-  border-radius: 8px;
+  width: 60px;
+  height: 60px;
+  padding: 9px;
+  border-radius: 15px;
   background: #F4F2EA;
   object-fit: contain;
   flex-shrink: 0;
 }
-.hm-skill-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--row-color, var(--dim)); flex-shrink: 0; margin-left: 6px; }
+.hm-skill-chip-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--row-color, var(--dim)); flex-shrink: 0; margin-left: 8px; }
 
 /* PROJECTS */
 .hm-project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
@@ -2440,6 +2455,8 @@ html {
   .hm-timeline-marker { display: none; }
   .hm-achieve-card { flex-direction: column; }
   .hm-achieve-media { width: 100%; height: 140px; }
+  .hm-skill-row-line { grid-template-columns: 1fr; }
+  .hm-skill-row { padding: 22px 18px 24px; }
   .hm-contact-grid { grid-template-columns: 1fr; }
   .hm-cta-pair { flex-wrap: wrap; }
   .hm-cta-pair .hm-btn { padding: 11px 18px; font-size: 12px; }
