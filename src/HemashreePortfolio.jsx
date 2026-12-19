@@ -1065,13 +1065,8 @@ export default function HemashreePortfolio() {
               into people's hands.
             </p>
             <div className="hm-cta-row">
-              <a
-                className="hm-btn hm-btn-outline-signal hm-btn-resume"
-                href="https://www.instagram.com/yemmaa.hemaaa/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram size={15} /> Content creation channel
+              <a className="hm-btn hm-btn-lime hm-btn-resume" href={RESUME_PDF_SRC} download="Hemashree_YS_Resume.pdf">
+                <Download size={20} /> Resume
               </a>
               <a
                 className="hm-btn hm-btn-primary hm-btn-resume"
@@ -1079,21 +1074,24 @@ export default function HemashreePortfolio() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Linkedin size={15} /> View my LinkedIn
+                <Linkedin size={20} /> View my LinkedIn
               </a>
-              <span className="hm-cta-pair">
-                <a className="hm-btn hm-btn-lime hm-btn-resume" href={RESUME_PDF_SRC} download="Hemashree_YS_Resume.pdf">
-                  <Download size={15} /> Resume
-                </a>
-                <a
-                  className="hm-btn hm-btn-outline-lime hm-btn-resume"
-                  href="https://github.com/yshemashree"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github size={15} /> View GitHub
-                </a>
-              </span>
+              <a
+                className="hm-btn hm-btn-outline-signal hm-btn-resume"
+                href="https://www.instagram.com/yemmaa.hemaaa/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Instagram size={20} /> Content creation channel
+              </a>
+              <a
+                className="hm-btn hm-btn-outline-lime hm-btn-resume"
+                href="https://github.com/yshemashree"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Github size={20} /> View GitHub
+              </a>
             </div>
           </div>
 
@@ -1877,7 +1875,6 @@ html {
 
 .hm-cta-row { display: flex; flex-wrap: wrap; gap: 28px; row-gap: 20px; }
 .hm-cta-row-center { justify-content: center; }
-.hm-cta-pair { display: inline-flex; flex-wrap: nowrap; gap: 26px; margin-top: 14px; }
 .hm-btn {
   font-size: 13.5px;
   padding: 13px 26px;
@@ -1956,7 +1953,19 @@ html {
   border-radius: 5px;
   margin-top: 10px !important;
 }
-.hm-how-i-work { margin-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.hm-how-i-work {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--signal);
+  border-radius: 14px;
+  padding: 20px 24px 22px;
+}
+.hm-how-i-work .hm-point-list { gap: 11px; }
 .hm-how-i-work .hm-point-list li { color: var(--dim); font-size: 14.5px; }
 .hm-about-offbeat {
   color: var(--dim);
@@ -2458,8 +2467,6 @@ html {
   .hm-skill-row-line { grid-template-columns: 1fr; }
   .hm-skill-row { padding: 22px 18px 24px; }
   .hm-contact-grid { grid-template-columns: 1fr; }
-  .hm-cta-pair { flex-wrap: wrap; }
-  .hm-cta-pair .hm-btn { padding: 11px 18px; font-size: 12px; }
   .hm-cta-row .hm-btn { width: 100%; max-width: 280px; min-height: 46px; height: auto; white-space: normal; text-align: center; padding: 11px 16px; }
 }
 `;
