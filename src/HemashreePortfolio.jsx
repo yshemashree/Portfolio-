@@ -1400,8 +1400,8 @@ export default function HemashreePortfolio() {
               style={{ "--row-color": group.color }}
             >
               <h3 className="hm-skill-row-title">{group.title}</h3>
-              <p className="hm-skill-row-line">
-                {group.items.map((skill, si) => (
+              <div className="hm-skill-row-line">
+                {group.items.map((skill) => (
                   <span className="hm-skill-chip" key={skill.name}>
                     {skill.logoSrc ? (
                       <img src={skill.logoSrc} alt="" className="hm-skill-chip-logo" />
@@ -1409,10 +1409,9 @@ export default function HemashreePortfolio() {
                       <span className="hm-skill-chip-dot" aria-hidden="true" />
                     )}
                     {skill.name}
-                    {si < group.items.length - 1 ? <span className="hm-skill-chip-sep">,</span> : null}
                   </span>
                 ))}
-              </p>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -2055,8 +2054,8 @@ html {
 .hm-timeline-list li { color: var(--dim); font-size: 15.5px; line-height: 1.65; display: flex; gap: 10px; align-items: flex-start; }
 .hm-timeline-list li::before { content: "▸"; color: var(--signal); font-weight: 700; flex-shrink: 0; }
 
-/* SKILLS: simple two-column card grid, chips wrap naturally */
-.hm-skills-list { display: flex; flex-direction: column; gap: 26px; }
+/* SKILLS: category rows with prominent logo badges, wrapping naturally */
+.hm-skills-list { display: flex; flex-direction: column; gap: 32px; }
 .hm-skill-row {
   border-left: 4px solid var(--row-color, var(--line));
   padding: 4px 0 4px 20px;
@@ -2064,25 +2063,37 @@ html {
 .hm-skill-row-title {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 14px;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--row-color, var(--fg));
 }
-.hm-skill-row-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 10px; }
-.hm-skill-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; color: var(--dim); line-height: 1.4; white-space: nowrap; }
+.hm-skill-row-line { display: flex; flex-wrap: wrap; gap: 10px; }
+.hm-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.3;
+  white-space: nowrap;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+}
 .hm-skill-chip-logo {
-  width: 17px;
-  height: 17px;
-  padding: 2px;
-  border-radius: 4px;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 8px;
   background: #F4F2EA;
   object-fit: contain;
   flex-shrink: 0;
 }
-.hm-skill-chip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--row-color, var(--dim)); flex-shrink: 0; }
-.hm-skill-chip-sep { color: var(--dim); margin-right: 7px; }
+.hm-skill-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--row-color, var(--dim)); flex-shrink: 0; margin-left: 6px; }
 
 /* PROJECTS */
 .hm-project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
