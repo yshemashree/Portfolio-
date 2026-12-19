@@ -888,6 +888,7 @@ const ACHIEVEMENTS = [
       "Selected among the Top 32 speakers across Tamil Nadu at Speak for India, a state-wide public speaking competition organised by Federal Bank and The Times of India.",
     ],
     photoSrc: ACHV_SPEAKFORINDIA_SRC,
+    linkedin: "https://lnkd.in/p/dSS_b6pt",
   },
   {
     event: "Cybershield'26 Hackathon",
@@ -1934,24 +1935,18 @@ html {
   margin-bottom: 16px;
 }
 .hm-about-lead {
-  font-family: 'Space Grotesk', sans-serif;
   color: var(--fg) !important;
-  font-size: 21px !important;
+  font-size: 18px !important;
   font-weight: 600;
-  line-height: 1.4 !important;
-  margin: 0 0 16px !important;
+  line-height: 1.65 !important;
+  margin: 0 0 13px !important;
 }
 .hm-about-copy p { color: var(--dim); font-size: 16.5px; line-height: 1.75; margin: 0 0 13px; text-align: justify; text-justify: inter-word; hyphens: auto; }
 .hm-about-emphasis {
-  color: var(--bg) !important;
-  background: var(--lime);
-  display: inline-block;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 5px;
-  margin-top: 10px !important;
+  color: var(--lime) !important;
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-top: 4px !important;
 }
 .hm-how-i-work {
   margin-top: 28px;
@@ -1973,7 +1968,7 @@ html {
   line-height: 1.7 !important;
   margin-top: 20px !important;
   padding-top: 16px;
-  border-top: 2px dashed var(--line);
+  border-top: 1px solid var(--line);
 }
 .hm-about-stats { display: flex; flex-direction: column; gap: 20px; height: 100%; }
 .hm-stat-block {
